@@ -2,9 +2,7 @@
 
 An advanced quantitative trading system for gold (XAU/USD) that combines technical analysis, smart money concepts, and machine learning to identify high-probability trading opportunities.
 
-![Python Version](https://img.shields.io/badge/python-3.11.9-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
-![Status](https://img.shields.io/badge/status-active-success)
+![Python Version](https://img.shields.io/badge/python-3.11.9-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Status](https://img.shields.io/badge/status-active-success)
 
 ---
 
@@ -22,10 +20,9 @@ An advanced quantitative trading system for gold (XAU/USD) that combines technic
 - [Backtesting](#backtesting)
 - [Live Trading](#live-trading)
 - [AWS Deployment (24/7 Trading)](#aws-deployment)
-- [Distributed Infrastructure](#distributed-infrastructure)
+- [Distributed Version (In Progress)](#distributed-version-in-progress)
 - [Risk Management](#risk-management)
 - [Troubleshooting](#troubleshooting)
-- [Performance](#performance)
 - [Contributing](#contributing)
 - [Disclaimer](#disclaimer)
 - [Author](#author)
@@ -45,6 +42,7 @@ Gold is one of the most liquid markets in the world, trading 24/5 with massive d
 ### What Makes This Different?
 
 Most trading bots try to trade every small move. This one doesn't. It's built on the principle that quality beats quantity. The bot combines:
+
 - Multi-timeframe analysis (H4 + M15)
 - Smart money concepts (liquidity sweeps, order flow)
 - Strict regime filtering
@@ -56,6 +54,7 @@ Most trading bots try to trade every small move. This one doesn't. It's built on
 ## Key Features
 
 ### Core Trading Features
+
 - **Sniper Entry System** - Only trades when all conditions align perfectly
 - **Multi-Timeframe Analysis** - Combines H4 for bias and M15 for entries
 - **Liquidity Detection** - Identifies stop hunts and sweep patterns
@@ -63,6 +62,7 @@ Most trading bots try to trade every small move. This one doesn't. It's built on
 - **Smart Money Concepts** - Trades like institutions, not retail
 
 ### Technical Features
+
 - **Machine Learning Integration** - Optional AI-powered signal filtering
 - **Telegram Notifications** - Get instant alerts on your phone
 - **Automated Execution** - Optional auto-trading capability
@@ -70,6 +70,7 @@ Most trading bots try to trade every small move. This one doesn't. It's built on
 - **Trade Logging** - Automatic tracking for ML training
 
 ### Risk Management
+
 - **Dynamic Position Sizing** - Based on account balance and risk %
 - **Strict Stop Losses** - Never exceed 30 pips
 - **Multiple Take Profits** - TP1, TP2, TP3 with partial closes
@@ -84,36 +85,42 @@ Most trading bots try to trade every small move. This one doesn't. It's built on
 The bot only generates a signal when ALL these conditions are met:
 
 1. **Market Regime**
+
    - Identifies if market is trending, ranging, or breaking out
    - Only trades in favorable conditions
    - Uses ADX and Bollinger Bands
 
 2. **Trading Session**
+
    - Only trades during London/NY sessions
    - High liquidity periods (08:00-21:00 GMT)
    - Avoids low-volume Asian hours
 
 3. **Structural Level**
+
    - Price must be near a key level (PDH, PDL, Asian range, Fibs)
    - Levels where institutions have orders
    - Maximum 20 pips away
 
 4. **Liquidity Sweep**
+
    - Detects stop hunts above/below levels
    - Price breaks level then reverses quickly
    - Classic smart money move
 
 5. **Momentum Confirmation**
+
    - RSI shows extremes or divergence
    - Stochastic confirms with crossover
    - MACD supports the direction
 
 6. **Risk/Reward**
+
    - Minimum 1.5:1 reward-to-risk ratio
    - Stop loss under 30 pips
    - Multiple profit targets
 
-**Result:** Only 0.5-1% of market conditions meet all criteria. When they do, win rate is typically 65-75%.
+**Result:** Only a small share of market conditions meet all criteria, so the bot generates few signals. Use the backtester below to measure how it performs on your own data.
 
 ---
 
@@ -131,7 +138,7 @@ Before you begin, make sure you have:
 
 ### Quick Start
 
-```bash
+```
 # Clone the repository
 git clone https://github.com/nixiestone/nixie-gold-bot.git
 cd nixie-gold-bot
@@ -165,14 +172,14 @@ python main.py
 
 ### Step 1: Clone the Repository
 
-```bash
+```
 git clone https://github.com/nixiestone/nixie-gold-bot.git
 cd nixie-gold-bot
 ```
 
 ### Step 2: Create Virtual Environment
 
-```bash
+```
 python -m venv .venv
 
 # Activate:
@@ -186,12 +193,13 @@ source .venv/bin/activate
 
 ### Step 3: Install Dependencies
 
-```bash
+```
 pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
 **What gets installed:**
+
 - `MetaTrader5` - Connect to MT5 platform
 - `pandas` & `numpy` - Data manipulation
 - `ta` - Technical indicators
@@ -203,7 +211,7 @@ pip install -r requirements.txt
 ### Step 4: Set Up MetaTrader 5
 
 1. Download and install [MetaTrader 5](https://www.metatrader5.com/)
-2. Open an account with Exness broker (or any demo broker acconut for testing)
+2. Open an account with Exness broker (or any demo broker account for testing)
 3. Login to MT5
 4. Verify `XAUUSDm` symbol exists in Market Watch
 5. Enable algo trading: Tools -> Options -> Expert Advisors -> Allow automated trading
@@ -218,6 +226,7 @@ pip install -r requirements.txt
 6. Search for `@userinfobot` to get your **Chat ID**
 
 **For Multi-User Broadcasting:**
+
 - Share your bot username with others
 - They message your bot and type `/start`
 - They automatically receive all signals!
@@ -227,7 +236,7 @@ pip install -r requirements.txt
 
 Create a `.env` file in the project root:
 
-```bash
+```
 # Telegram Configuration
 TELEGRAM_BOT_TOKEN=123456789:ABCdefGHIjklMNOpqrs
 TELEGRAM_CHAT_ID=987654321
@@ -252,7 +261,7 @@ ENVIRONMENT=development
 
 ### Basic Settings (`config.py`)
 
-```python
+```
 # Risk Management
 RISK_PERCENT = 1.5           # Risk per trade (1-2% recommended)
 MAX_RISK_PERCENT = 2.0       # Maximum allowed risk
@@ -279,6 +288,7 @@ ML_CONFIDENCE_THRESHOLD = 0.65
 ### Trading Sessions
 
 The bot trades during:
+
 - **London Session:** 08:00 - 16:00 GMT
 - **New York Session:** 13:00 - 21:00 GMT
 
@@ -287,21 +297,24 @@ These are the highest liquidity periods for gold.
 ### Adjusting Aggressiveness
 
 **Conservative (Recommended for beginners):**
-```python
+
+```
 RSI_OVERSOLD = 30
 RSI_OVERBOUGHT = 70
 RISK_PERCENT = 1.0
 ```
 
 **Moderate (Balanced):**
-```python
+
+```
 RSI_OVERSOLD = 35
 RSI_OVERBOUGHT = 65
 RISK_PERCENT = 1.5
 ```
 
 **Aggressive (Experienced only):**
-```python
+
+```
 RSI_OVERSOLD = 40
 RSI_OVERBOUGHT = 60
 RISK_PERCENT = 2.0
@@ -324,18 +337,20 @@ Want to share signals with multiple users? The bot supports broadcasting to unli
 
 **Method 1: Interactive (Users Subscribe Themselves) Recommended**
 
-```bash
+```
 # Start the interactive bot
 python execution/telegram_multi_user.py interactive
 ```
 
 Now users can:
+
 1. Find your bot on Telegram
 2. Send `/start` command
 3. Automatically get subscribed
 4. Receive all future signals!
 
 **User Commands:**
+
 - `/start` - Subscribe to signals
 - `/stop` - Unsubscribe
 - `/status` - Check subscription status
@@ -345,24 +360,28 @@ Now users can:
 
 1. Users get their Chat ID from `@userinfobot`
 2. Create `subscribers.json`:
-   ```json
+
+   ```
    [
      123456789,
      987654321,
      555666777
    ]
    ```
+
 3. Run your bot normally - all subscribers get signals!
 
 ### Running Both Bots
 
 **Terminal 1:** Interactive bot (handles subscriptions)
-```bash
+
+```
 python execution/telegram_multi_user.py interactive
 ```
 
 **Terminal 2:** Trading bot (generates signals)
-```bash
+
+```
 python launcher.py
 ```
 
@@ -371,12 +390,14 @@ Or on AWS, run both in separate `screen` sessions!
 ### Subscriber Management
 
 **View subscribers:**
-```bash
+
+```
 python execution/telegram_multi_user.py
 ```
 
 **Add subscriber programmatically:**
-```python
+
+```
 from execution.telegram_multi_user import MultiUserTelegramBot
 
 bot = MultiUserTelegramBot()
@@ -384,7 +405,8 @@ bot.add_subscriber(chat_id=123456789, username="user123")
 ```
 
 **Remove subscriber:**
-```python
+
+```
 bot.remove_subscriber(chat_id=123456789)
 ```
 
@@ -404,7 +426,7 @@ bot.remove_subscriber(chat_id=123456789)
 
 For learning and testing without sending real signals:
 
-```bash
+```
 # In .env file:
 ENVIRONMENT=development
 
@@ -413,6 +435,7 @@ python main.py
 ```
 
 **What happens:**
+
 - Connects to MT5
 - Scans for signals
 - Shows analysis in terminal
@@ -423,7 +446,7 @@ python main.py
 
 When you're ready to receive real signals:
 
-```bash
+```
 # In .env file:
 ENVIRONMENT=production
 
@@ -432,6 +455,7 @@ python main.py
 ```
 
 **What happens:**
+
 - Connects to MT5
 - Scans for signals
 - Sends alerts to Telegram
@@ -441,7 +465,7 @@ python main.py
 
 **WARNING:** Only enable after thorough testing on demo account!
 
-```python
+```
 # In config.py:
 AUTO_TRADE = True
 
@@ -450,6 +474,7 @@ python main.py
 ```
 
 **What happens:**
+
 - Automatically executes trades
 - Places stop loss and take profit
 - Manages positions
@@ -458,18 +483,20 @@ python main.py
 ### Running 24/7
 
 **Option 1: Keep Terminal Open**
-```bash
+
+```
 python main.py
 # Leave running
 ```
 
 **Option 2: Use VPS (Recommended)**
+
 1. Get a VPS (Vultr, DigitalOcean, AWS)
 2. Install Python and MT5 on VPS
 3. Set up the bot
 4. Run with `nohup` or `screen`
 
-```bash
+```
 # Linux VPS example:
 nohup python main.py > output.log 2>&1 &
 ```
@@ -485,6 +512,7 @@ Professional traders don't try to catch every move. They wait for high-probabili
 ### Entry Logic
 
 **For a LONG signal:**
+
 1. Price sweeps below a key level (stop hunt)
 2. Quickly reverses back above the level
 3. RSI shows oversold conditions or bullish divergence
@@ -493,6 +521,7 @@ Professional traders don't try to catch every move. They wait for high-probabili
 6. Trading session is London or NY
 
 **For a SHORT signal:**
+
 1. Price sweeps above a key level
 2. Quickly reverses back below the level
 3. RSI shows overbought or bearish divergence
@@ -503,6 +532,7 @@ Professional traders don't try to catch every move. They wait for high-probabili
 ### Why Liquidity Sweeps?
 
 Institutions need liquidity to fill large orders. They often:
+
 1. Push price above/below obvious levels
 2. Trigger retail stop losses
 3. Fill their orders at better prices
@@ -513,6 +543,7 @@ This creates a "liquidity sweep" - a brief fake-out followed by the real move. B
 ### Key Structural Levels
 
 The bot monitors:
+
 - **Previous Day High/Low (PDH/PDL)**
 - **Asian Session Range**
 - **Weekly Opening Price**
@@ -532,11 +563,13 @@ The bot can learn from your trading results to improve signal quality.
 **Training Process:**
 
 1. **Data Collection**
+
    - Every signal is logged with all features
    - You track the outcome (win/loss)
    - Data stored in `models/trade_history.json`
 
 2. **Feature Extraction**
+
    - RSI, MACD, ADX values
    - Volume patterns
    - Price momentum
@@ -544,25 +577,27 @@ The bot can learn from your trading results to improve signal quality.
    - ~20 features per trade
 
 3. **Model Training**
+
    - Uses XGBoost classifier
    - Learns which feature combinations predict wins
    - Requires minimum 20 completed trades
 
 4. **Signal Filtering**
+
    - Before sending signal, ML model evaluates it
    - If confidence < threshold (65%), signal is rejected
    - Only highest-quality signals get through
 
 ### Training Your Model
 
-```bash
+```
 # After collecting 20+ trades with outcomes
 python -c "from models.ml_model import MLSignalFilter; ml = MLSignalFilter(); ml.train_from_real_trades()"
 ```
 
 ### Updating Trade Outcomes
 
-```python
+```
 from models.trade_logger import TradeLogger
 
 logger = TradeLogger()
@@ -582,7 +617,7 @@ logger.print_statistics()
 
 If you don't want ML filtering:
 
-```python
+```
 # In config.py:
 USE_ML_FILTER = False
 ```
@@ -593,7 +628,7 @@ USE_ML_FILTER = False
 
 ### Basic Backtest
 
-```bash
+```
 python backtest/backtester.py
 ```
 
@@ -601,7 +636,7 @@ Tests the last 6 months of data by default.
 
 ### Custom Date Range
 
-```python
+```
 from backtest.backtester import Backtester
 
 backtester = Backtester()
@@ -616,11 +651,12 @@ results = backtester.run_backtest(
 
 Find out why signals aren't generating:
 
-```bash
+```
 python backtest/diagnose_strategy.py
 ```
 
 **Shows:**
+
 - How often each condition is met
 - Probability of signal generation
 - Current market conditions
@@ -630,7 +666,7 @@ python backtest/diagnose_strategy.py
 
 For testing with more signals:
 
-```bash
+```
 python backtest/run_backtest_optimized.py
 ```
 
@@ -639,16 +675,20 @@ Temporarily relaxes parameters to generate more trades for analysis.
 ### Understanding Results
 
 **Good backtest metrics:**
+
 - Win Rate: 65-75%
 - Profit Factor: > 1.8
 - Max Drawdown: < 15%
 - Expectancy: > 0.8R
 
 **Red flags:**
+
 - Win Rate: < 55%
 - Profit Factor: < 1.3
 - Max Drawdown: > 20%
 - Too many trades (not selective enough)
+
+These are rules of thumb for judging a backtest, not results this bot has been verified to achieve.
 
 ---
 
@@ -659,6 +699,7 @@ Temporarily relaxes parameters to generate more trades for analysis.
 Want your bot to run continuously without keeping your computer on? Deploy to AWS!
 
 **What you get:**
+
 - 750 hours/month FREE (enough for 24/7)
 - Windows Server in the cloud
 - No more keeping your PC on
@@ -668,14 +709,15 @@ Want your bot to run continuously without keeping your computer on? Deploy to AW
 ### Quick Start
 
 1. **Prepare your bot:**
-   ```bash
+
+   ```
    python setup_aws.py
    ```
 
-2. **Follow the complete guide:**
-    **[AWS_DEPLOYMENT.md](AWS_DEPLOYMENT.md)** - Step-by-step tutorial
+2. **Follow the complete guide:** [**AWS_DEPLOYMENT.md**](https://github.com/Nixiestone/nixie-gold-bot/blob/main/AWS_DEPLOYMENT.md) - Step-by-step tutorial
 
 3. **Key files for AWS:**
+
    - `launcher.py` - Keeps bot running 24/7
    - `start_bot.bat` - Easy Windows startup
    - `health_check.py` - Verify everything works
@@ -704,80 +746,11 @@ Want your bot to run continuously without keeping your computer on? Deploy to AW
 
 ---
 
-## Distributed Infrastructure
+## Distributed Version (In Progress)
 
-### Cloud-Native Trading Pipeline
+The repository also contains draft files and design notes (in `services/`, `infra/`, `k8s/` and `DISTRIBUTED.md`) for running the same strategy as separate services connected by an event stream, with Kubernetes (k3s), infrastructure-as-code (OpenTofu) and Prometheus/Grafana monitoring.
 
-Alongside the single-process bot, the project ships a fully distributed deployment that runs the
-same strategy as independent microservices connected by a Kafka event-streaming pipeline. This is
-the production-grade runtime: the monolithic bot is untouched and still works for local use, while
-the distributed stack is built for 24/7 operation on a single AWS free-tier instance.
-
-**What you get:**
-- Multi-stage event pipeline on Kafka topics (`raw.ticks` -> `processed.signals` -> `executed.orders`)
-- Three asyncio microservices with a sub-50ms end-to-end signal latency target
-- Full Infrastructure-as-Code (OpenTofu/Terraform) - one command provisions everything
-- Real-time observability with Prometheus and a custom Grafana trading dashboard
-- Runs at $0 on AWS Free Tier (t3.micro + Neon PostgreSQL + Alpha Vantage)
-
-### Architecture
-
-```
-Alpha Vantage (intraday -> daily+quote -> simulation fallback)
-        |
-        v   Kafka topics: raw.ticks -> processed.signals -> executed.orders
-        |
-  tick-ingestion -> signal-processor -> order-execution
-                                            |
-                                            +-> Telegram + Neon PostgreSQL
-
-  Prometheus scrape -> Grafana dashboards
-```
-
-### The Services
-
-- **tick-ingestion** - Polls Alpha Vantage for XAU/USD data, simulates per-tick prices between bars,
-  and publishes to the `raw.ticks` topic. Degrades gracefully from intraday to daily+quote to pure
-  simulation so the pipeline never goes dark.
-- **signal-processor** - Consumes ticks, rebuilds M15/H4 OHLCV windows, runs the same 6-point
-  confluence logic (reused from `services/shared/`), and publishes signals to `processed.signals`.
-- **order-execution** - Consumes signals, sends Telegram alerts, and records both the signal and the
-  resulting order in Neon PostgreSQL, then publishes to `executed.orders`.
-
-### Technology Stack
-
-- **Kafka broker:** Redpanda (Kafka-compatible, ~250 MB RAM - fits the free-tier box)
-- **Orchestration:** k3s (lightweight single-node Kubernetes)
-- **IaC:** OpenTofu (open-source Terraform) in `infra/`
-- **Database:** Neon PostgreSQL free tier (`signals` and `orders` tables, see `infra/schema.sql`)
-- **Observability:** Prometheus + Grafana (`k8s/monitoring/`, dashboard in `k8s/dashboards/`)
-- **Images:** Built and pushed to GHCR by GitHub Actions (`.github/workflows/build-images.yml`)
-
-### Security Built In
-
-- SSH and the Grafana/Prometheus ports are locked to your IP - Terraform refuses `0.0.0.0/0`
-- No secrets in git (Terraform state, tfvars, and `.env` are ignored); Kubernetes secrets are
-  created at deploy time and never committed
-- IMDSv2 enforced, encrypted root volume, default-deny ingress NetworkPolicies
-- Grafana admin password randomly generated per deploy and stored as a Kubernetes secret
-
-### Deploy It
-
-1. **Local smoke test:**
-   ```bash
-   cp .env.example .env   # fill in your keys
-   docker compose up --build
-   ```
-
-2. **Cloud deployment:**
-   ```bash
-   cd infra && tofu init && tofu apply
-   ```
-
-3. **Full guide:** **[DISTRIBUTED.md](DISTRIBUTED.md)** - architecture, deployment, security notes,
-   and the free-tier data caveat.
-
-**Cost:** $0 on AWS Free Tier (t3.micro, 750 hours/month)
+**Status: in progress. This version has not been deployed or tested end to end yet.** It is not part of the working bot. Use the single-process bot described above.
 
 ---
 
@@ -786,6 +759,7 @@ Alpha Vantage (intraday -> daily+quote -> simulation fallback)
 ### Safety First
 
 **Before going live:**
+
 1. Run on demo account for 30+ days
 2. Achieve 60%+ win rate on demo
 3. Understand every component
@@ -796,13 +770,15 @@ Alpha Vantage (intraday -> daily+quote -> simulation fallback)
 ### Position Management
 
 **The bot automatically:**
+
 - Calculates position size based on account balance
 - Places stop loss 5-10 pips beyond sweep level
 - Sets three take profit targets
 - Moves SL to breakeven after TP1 (if auto-trading enabled)
 
 **Manual management:**
-```python
+
+```
 from execution.live_trader import LiveTrader
 
 trader = LiveTrader()
@@ -820,12 +796,14 @@ trader.close_position(position_id)
 ### Monitoring
 
 **Daily checks:**
+
 - Review Telegram signals
 - Check `logs/trading.log`
 - Verify MT5 connection stable
 - Update trade outcomes for ML
 
 **Weekly reviews:**
+
 - Win rate analysis
 - Risk/reward actual vs expected
 - Adjust parameters if needed
@@ -834,13 +812,15 @@ trader.close_position(position_id)
 ### Emergency Stop
 
 To stop the bot:
-```bash
+
+```
 # In terminal where bot is running:
 Ctrl + C
 ```
 
 To pause trading without stopping:
-```python
+
+```
 # In config.py:
 ENVIRONMENT = 'development'  # Switches to dry-run mode
 ```
@@ -856,6 +836,7 @@ Position Size = (Account Balance × Risk %) / (Stop Loss in Pips × Pip Value)
 ```
 
 **Example:**
+
 - Account: $10,000
 - Risk: 1.5% = $150
 - Stop Loss: 20 pips
@@ -865,27 +846,32 @@ Position Size = (Account Balance × Risk %) / (Stop Loss in Pips × Pip Value)
 ### The 1% Rule
 
 Never risk more than 1-2% of your account on a single trade. This ensures:
+
 - Survive losing streaks
 - Compound gains effectively
 - Reduce emotional stress
 - Stay in the game long-term
 
 **20 consecutive losses at 1% risk:**
+
 - Account: $10,000 -> $8,179 (18% drawdown)
 - Still recoverable
 
 **20 consecutive losses at 5% risk:**
+
 - Account: $10,000 -> $3,585 (64% drawdown)
 - Nearly wiped out
 
 ### Take Profit Strategy
 
 **Standard split:**
+
 - TP1 (1.5R): Close 45% of position
 - TP2 (2.5R): Close 30% of position
 - TP3 (4.0R): Trail remaining 25%
 
 **After TP1 hits:**
+
 - Move stop loss to breakeven
 - Worst case: Small profit or breakeven
 - Best case: Catch big move with TP2/TP3
@@ -893,16 +879,19 @@ Never risk more than 1-2% of your account on a single trade. This ensures:
 ### Maximum Risk Limits
 
 **Per Trade:**
+
 - Absolute max: 2% of account
 - Recommended: 1-1.5%
 - Conservative: 0.5-1%
 
 **Per Day:**
+
 - Stop after 2 losses in a day
 - Max daily risk: 3%
 - Review strategy if triggered
 
 **Per Week:**
+
 - Max 5 trades per week (highly selective)
 - Stop after 15% drawdown
 - Take break and review
@@ -918,6 +907,7 @@ Never risk more than 1-2% of your account on a single trade. This ensures:
 **Problem:** `Failed to connect to MT5`
 
 **Solutions:**
+
 1. Make sure MT5 is open and running
 2. Check you're logged into your account
 3. Verify credentials in `.env` file
@@ -929,6 +919,7 @@ Never risk more than 1-2% of your account on a single trade. This ensures:
 **Problem:** `Symbol XAUUSDm not found`
 
 **Solutions:**
+
 1. Open MT5 Market Watch
 2. Right-click -> Show All
 3. Search for your broker's gold symbol
@@ -941,11 +932,12 @@ Never risk more than 1-2% of your account on a single trade. This ensures:
 
 **This is normal!** The strategy is very selective. To diagnose:
 
-```bash
+```
 python backtest/diagnose_strategy.py
 ```
 
 **Typical causes:**
+
 - Not in trading session (outside 08:00-21:00 GMT)
 - No liquidity sweeps detected
 - RSI not in extreme zones
@@ -958,6 +950,7 @@ python backtest/diagnose_strategy.py
 **Problem:** Signals don't appear in Telegram
 
 **Solutions:**
+
 1. Verify bot token in `.env`
 2. Check chat ID is correct
 3. Start a chat with your bot first
@@ -969,7 +962,8 @@ python backtest/diagnose_strategy.py
 **Problem:** `ModuleNotFoundError`
 
 **Solutions:**
-```bash
+
+```
 # Make sure virtual environment is active
 .venv\Scripts\activate  # Windows
 source .venv/bin/activate  # Mac/Linux
@@ -984,52 +978,14 @@ pip install -r requirements.txt
 1. **Check logs:** `logs/trading.log`
 2. **Run diagnostics:** `python backtest/diagnose_strategy.py`
 3. **Test individual modules:**
-   ```bash
+
+   ```
    python data/data_handler.py
    python indicators/technical.py
    python strategy/signal_generator.py
    ```
+
 4. **Open an issue:** [GitHub Issues](https://github.com/nixiestone/nixie-gold-bot/issues)
-
----
-
-## Performance
-
-### Expected Metrics
-
-**Conservative settings:**
-- Signals per week: 1-3
-- Win rate: 70-80%
-- Average R-multiple: 2.0
-- Monthly return: 8-12%
-
-**Moderate settings:**
-- Signals per week: 3-5
-- Win rate: 65-75%
-- Average R-multiple: 1.8
-- Monthly return: 10-15%
-
-### Real-World Expectations
-
-**Month 1-2:**
-- Learning phase
-- Collect data
-- Fine-tune parameters
-- May see few signals
-
-**Month 3-6:**
-- ML model trained
-- Performance stabilizes
-- More consistent results
-- Build confidence
-
-**Month 6+:**
-- Fully optimized
-- Mature ML model
-- Compound returns
-- Scale gradually
-
-**Remember:** Past performance doesn't guarantee future results!
 
 ---
 
@@ -1047,15 +1003,15 @@ Contributions are welcome! Whether it's bug fixes, new features, or documentatio
 
 ### Development Setup
 
-```bash
+```
 # Clone your fork
 git clone https://github.com/yourusername/nixie-gold-bot.git
 
 # Create branch
 git checkout -b feature/my-feature
 
-# Make changes and test
-python -m pytest tests/
+# Make changes and test the modules you touched
+# (see "Test individual modules" under Getting Help)
 
 # Commit and push
 git add .
@@ -1081,6 +1037,7 @@ git push origin feature/my-feature
 Trading foreign exchange, gold, and other leveraged instruments involves substantial risk of loss and is not suitable for all investors. Past performance is not indicative of future results.
 
 **Key risks:**
+
 - You can lose all your invested capital
 - Leverage magnifies both gains and losses
 - Market conditions change constantly
@@ -1090,6 +1047,7 @@ Trading foreign exchange, gold, and other leveraged instruments involves substan
 ### Software Disclaimer
 
 This software is provided "as is" without warranty of any kind. The author is not responsible for:
+
 - Trading losses incurred
 - Technical malfunctions
 - Data errors or delays
@@ -1099,12 +1057,14 @@ This software is provided "as is" without warranty of any kind. The author is no
 ### Not Financial Advice
 
 This bot is a tool for automated technical analysis. It does NOT provide:
+
 - Financial advice
 - Investment recommendations
 - Guaranteed profits
 - Professional trading services
 
 Always:
+
 - Do your own research
 - Understand what you're trading
 - Start with a demo account
@@ -1114,6 +1074,7 @@ Always:
 ### Regulatory Compliance
 
 **Your responsibility:**
+
 - Check local regulations on automated trading
 - Ensure compliance with financial laws
 - Use licensed brokers only
@@ -1122,6 +1083,7 @@ Always:
 ### Use at Your Own Risk
 
 By using this software, you acknowledge that:
+
 - You understand the risks involved
 - You take full responsibility for your trading decisions
 - The author is not liable for any losses
@@ -1137,7 +1099,7 @@ By using this software, you acknowledge that:
 
 I'm a quantitative trader and developer passionate about building systematic trading strategies. After years of manual trading and studying institutional order flow, I created this bot to automate the high-probability setups I trade myself.
 
-This project represents countless hours of backtesting, forward testing, and refinement. My goal is to help traders move from emotional, discretionary trading to disciplined, systematic approaches.
+My goal is to help traders move from emotional, discretionary trading to disciplined, systematic approaches.
 
 ### Connect
 
@@ -1147,6 +1109,7 @@ This project represents countless hours of backtesting, forward testing, and ref
 ### Support the Project
 
 If you find this bot helpful:
+
 - Star the repository
 - Report bugs and issues
 - Suggest improvements
@@ -1157,9 +1120,10 @@ If you find this bot helpful:
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License - see the [LICENSE](https://github.com/Nixiestone/nixie-gold-bot/blob/main/LICENSE) file for details.
 
 **In summary:**
+
 - Commercial use allowed
 - Modification allowed
 - Distribution allowed
@@ -1181,6 +1145,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## Version History
 
 **v1.0.0** - Initial Release
+
 - Multi-timeframe analysis
 - Smart money concepts
 - Telegram integration
@@ -1196,12 +1161,13 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 **Active Development** - Regularly maintained and updated.
 
 **Next planned features:**
+
+- Distributed version (event streaming, k3s, OpenTofu), in progress
 - Multi-symbol support (Silver, US30, etc.)
 - Web dashboard for monitoring
 - Discord integration
 - Advanced ML models
 - Portfolio management
-- Cloud deployment guides
 
 ---
 
@@ -1214,12 +1180,8 @@ Got questions? Found a bug? Want to collaborate?
 
 ---
 
-<div align="center">
+**If you find this project useful, please consider giving it a star!**
 
-**⭐ If you find this project useful, please consider giving it a star! ⭐**
-
-Made with ❤️ by [Blessing Omoregie](https://github.com/nixiestone)
+Made by [Blessing Omoregie](https://github.com/nixiestone)
 
 **Trade smart. Trade safe. Trade systematically.**
-
-</div>
